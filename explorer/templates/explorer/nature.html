@@ -1,0 +1,92 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5">
+  <div class="container">
+
+    <ul class="nav nav-pills mb-4 sticky-nav" id="nature-nav">
+      <li class="nav-item"><a class="nav-link" href="#peaks">Hindu Kush & High Peaks</a></li>
+      <li class="nav-item"><a class="nav-link" href="#lakes">Lakes, Deserts & Wildlife</a></li>
+      <li class="nav-item"><a class="nav-link" href="#map">Explore the Land</a></li>
+      <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+    </ul>
+
+    <h1 class="mb-5" style="color: #C40C0C;">Nature of Afghanistan</h1>
+
+    <div class="row align-items-center mb-5" id="peaks">
+      <div class="col-md-6">
+        <a href="https://live-production.wcms.abc-cdn.net.au/60ad4b5397bf6148f96854d13e6aff9c?impolicy=wcms_crop_resize&cropH=1077&cropW=1616&xPos=0&yPos=1&width=862&height=575" class="glightbox">
+          <img src="https://live-production.wcms.abc-cdn.net.au/60ad4b5397bf6148f96854d13e6aff9c?impolicy=wcms_crop_resize&cropH=1077&cropW=1616&xPos=0&yPos=1&width=862&height=575" class="img-fluid rounded shadow-sm mb-3" alt="Hindu Kush Mountains" loading="lazy" />
+        </a>
+        <a href="https://i.natgeofe.com/k/c9929da8-c9cb-4e94-bd2a-b7fae5fcd1f3/afghanistan-snow-hindu-kush.jpg?wp=1&w=1084.125&h=609" class="glightbox">
+          <img src="https://i.natgeofe.com/k/c9929da8-c9cb-4e94-bd2a-b7fae5fcd1f3/afghanistan-snow-hindu-kush.jpg?wp=1&w=1084.125&h=609" class="img-fluid rounded shadow-sm" alt="Snow-Covered Hindu Kush" loading="lazy" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Hindu Kush & High Peaks</h5>
+        <p>From the towering peaks of the Hindu Kush to tranquil turquoise lakes, Afghanistan’s landscapes inspire awe. The range soars over 7,000 meters, its jagged summits often shrouded in swirling clouds.</p>
+        <p>Spring breathes life into the region—wildflowers carpet valleys, and the Band-e-Amir lakes shimmer in emerald and sapphire hues, framed by ochre cliffs that glow golden at sunset.</p>
+      </div>
+    </div>
+
+    <div class="row align-items-center mb-5 flex-md-row-reverse" id="lakes">
+      <div class="col-md-6">
+        <a href="https://pbs.twimg.com/media/FY46nOLXwAAMRT2.jpg:large" class="glightbox">
+          <img src="https://pbs.twimg.com/media/FY46nOLXwAAMRT2.jpg:large" class="img-fluid rounded shadow-sm mb-3" alt="Band-e-Amir Lakes" loading="lazy" />
+        </a>
+        <a href="https://i.pinimg.com/736x/00/0d/a2/000da231affd5177a8fa01259c155333.jpg" class="glightbox">
+          <img src="https://i.pinimg.com/736x/00/0d/a2/000da231affd5177a8fa01259c155333.jpg" class="img-fluid rounded shadow-sm" alt="Afghan Desert Sunset" loading="lazy" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Lakes, Deserts & Wildlife</h5>
+        <p>The Band-e-Amir lakes, Afghanistan’s first national park, are a series of six deep, sapphire-blue lakes linked by natural dams of travertine. Local legend holds that a god’s tears formed these lakes.</p>
+        <p>Afghanistan’s natural world hosts rare species like the snow leopard, Marco Polo sheep, and migratory birds across wetlands. From deserts to icy ridges, its biodiversity is as dramatic as its terrain.</p>
+      </div>
+    </div>
+
+    <div class="video-container my-5" id="map">
+      <h5 class="mb-3" style="color: #FFC100;">Explore the Land:</h5>
+      <div id="map"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          var map = L.map('map').setView([33.8212, 66.0333], 6);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap'
+          }).addTo(map);
+          L.marker([34.2833, 67.6833]).addTo(map).bindPopup('Band-e-Amir Lakes');
+          L.marker([34.8219, 67.8275]).addTo(map).bindPopup('Bamiyan');
+        });
+      </script>
+    </div>
+
+    <div class="mt-5" id="comments">
+      <h5 style="color: #FF6500;">Comments</h5>
+
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

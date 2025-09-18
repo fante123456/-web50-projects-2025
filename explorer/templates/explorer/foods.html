@@ -1,0 +1,111 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5" data-bs-spy="scroll" data-bs-target="#foods-nav" data-bs-offset="100" tabindex="0">
+  <div class="container" id="foods-nav-container">
+
+    <nav id="foods-nav" class="sticky-nav mb-4">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="#kabuli">Kabuli Pulao</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mantu">Dumplings & Bread</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tea">Sweets & Tea</a></li>
+        <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+      </ul>
+    </nav>
+
+    <h1 class="mb-5" style="color: #C40C0C;">Foods of Afghanistan</h1>
+
+    <div id="kabuli" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://i.pinimg.com/474x/48/76/8d/48768d02b039ef50de7ba520239c4ca8.jpg" class="glightbox">
+          <img src="https://i.pinimg.com/474x/48/76/8d/48768d02b039ef50de7ba520239c4ca8.jpg" class="img-fluid rounded shadow-sm" alt="Kabuli Pulao">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Kabuli Pulao & Traditional Meals</h5>
+        <p>
+          Afghan food is full of rich taste and family tradition. <strong>Kabuli Pulao</strong> is the most famous dish — made with rice, lamb, carrots, raisins, and spices like cardamom. It’s sweet and savory at the same time.
+        </p>
+        <p>
+          Other foods like <em>Qorma</em> (stew) and <em>Ash</em> (noodle soup) are made with herbs, cumin, and fresh vegetables. People bake <strong>naan</strong> bread in clay ovens and serve it with every meal.
+        </p>
+      </div>
+    </div>
+
+    <div id="mantu" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://i.pinimg.com/474x/4e/e9/d6/4ee9d615e9a53fd015076b7c2e5891f2.jpg" class="glightbox">
+          <img src="https://i.pinimg.com/474x/4e/e9/d6/4ee9d615e9a53fd015076b7c2e5891f2.jpg" class="img-fluid rounded shadow-sm" alt="Mantu Dumplings">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Dumplings, Bread & Togetherness</h5>
+        <p>
+          <strong>Mantu</strong> are soft dumplings filled with meat, served with yogurt and tomato sauce. It’s a special dish in the north. Another favorite is <strong>Bolani</strong> — crispy flatbread filled with potatoes, leeks, or lentils.
+        </p>
+        <p>
+          Whether it’s <strong>Chapli Kababs</strong> or sweet <strong>Sheer Khurma</strong>, every meal brings people together. Food is more than just eating — it’s about family and culture.
+        </p>
+      </div>
+    </div>
+
+    <div id="tea" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://miro.medium.com/v2/resize:fit:1400/1*AZaHAql9BBZ49G5KaeMG6g.png" class="glightbox">
+          <img src="https://miro.medium.com/v2/resize:fit:1400/1*AZaHAql9BBZ49G5KaeMG6g.png" class="img-fluid rounded shadow-sm" alt="Chapli Kabab">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FFC100;">Sweet Times & Tea Moments</h5>
+        <p>
+          Afghan people love tea. It’s more than a drink — it’s a sign of respect. They serve <strong>saffron tea</strong> with sweets like <strong>Baqlava</strong> and <strong>Sheer Khurma</strong> during holidays or when guests visit.
+        </p>
+        <p>
+          Afghan food is now getting popular around the world. Chefs are mixing old recipes with new ideas, but the heart of it is still love, warmth, and tradition.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 4: Video -->
+    <div id="video" class="my-5">
+      <h5 style="color: #C40C0C;">Watch: Afghan Food Traditions</h5>
+      <div class="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/-zahM62l5OY"
+          title="Afghan Cuisine Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div id="comments" class="mt-5">
+      <h5 style="color: #FF6500;">Comments</h5>
+
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+[
+  {
+    "model": "explorer.article",
+    "pk": 1,
+    "fields": {
+      "title": "Afghan Carpets: Weaving Tradition",
+      "category": "Culture",
+      "content_type": "text",
+      "content": "<p>Afghan carpets are known for their intricate patterns and centuries-old weaving traditions. Each region has its own distinctive designs and color palettes, woven by artisans who pass the craft down through generations. These carpets tell stories in every knot, from geometric motifs to floral patterns symbolizing fertility and protection.</p>",
+      "video_url": "",
+      "gallery_data": null,
+      "author_name": "YOUR NAME HERE",
+      "published_at": "2025-05-31T21:00:00Z"
+    }
+  },
+  {
+    "model": "explorer.article",
+    "pk": 2,
+    "fields": {
+      "title": "The Hindu Kush in Spring",
+      "category": "Nature",
+      "content_type": "gallery",
+      "content": "",
+      "video_url": "",
+      "gallery_data": ["nature/hindu_kush1.jpg", "nature/hindu_kush2.jpg"],
+      "author_name": "YOUR NAME HERE",
+      "published_at": "2025-05-31T22:00:00Z"
+    }
+  },
+  {
+    "model": "explorer.article",
+    "pk": 3,
+    "fields": {
+      "title": "Pashto Basics: Greetings",
+      "category": "Language",
+      "content_type": "video",
+      "content": "",
+      "video_url": "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+      "gallery_data": null,
+      "author_name": "YOUR NAME HERE",
+      "published_at": "2025-05-31T23:00:00Z"
+    }
+  }
+]

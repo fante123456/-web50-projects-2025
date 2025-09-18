@@ -1,0 +1,131 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5" data-bs-spy="scroll" data-bs-target="#fashion-nav" data-bs-offset="100" tabindex="0">
+  <div class="container" id="fashion-nav-container">
+
+    <nav id="fashion-nav" class="sticky-nav mb-4">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="#modern">Modern Fashion</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tribal">Tribal Dress</a></li>
+        <li class="nav-item"><a class="nav-link" href="#embroidery">Hazara Embroidery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#perahan">Perahan Tunban</a></li>
+        <li class="nav-item"><a class="nav-link" href="#jewelry">Jewelry & Festival</a></li>
+        <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+      </ul>
+    </nav>
+
+    <h1 class="mb-5" style="color: #C40C0C;">Heritage & Fashion of Afghanistan</h1>
+
+    <div id="modern" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://assets.vogue.com/photos/615c6c2b050f333b92c9de6d/16:9/w_3024,h_1701,c_limit/lema-promo.jpeg" class="glightbox">
+          <img src="https://assets.vogue.com/photos/615c6c2b050f333b92c9de6d/16:9/w_3024,h_1701,c_limit/lema-promo.jpeg" class="img-fluid rounded shadow-sm" alt="Modern Afghan Fashion" loading="lazy">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Modern Afghan Fashion</h5>
+        <p>
+          Modern Afghan designers mix old traditions with today’s styles. They use bold colors and embroidery in a creative way. It’s a sign of how culture can stay alive in new forms.
+        </p>
+      </div>
+    </div>
+
+    <div id="tribal" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://static.wixstatic.com/media/e18de8_c1cb52c6b36d477da98c248a966f3eaf~mv2.jpg" class="glightbox">
+          <img src="https://static.wixstatic.com/media/e18de8_c1cb52c6b36d477da98c248a966f3eaf~mv2.jpg" class="img-fluid rounded shadow-sm" alt="Traditional Afghan Dress" loading="lazy">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Tribal Dress</h5>
+        <p>
+          Every Afghan ethnic group has a different way of dressing. These outfits show history, region, and pride. Dresses are often colorful with handmade patterns.
+        </p>
+      </div>
+    </div>
+
+    <div id="embroidery" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://pbs.twimg.com/media/DO2UMhHXcAE47tI.jpg" class="glightbox">
+          <img src="https://pbs.twimg.com/media/DO2UMhHXcAE47tI.jpg" class="img-fluid rounded shadow-sm" alt="Hazara Woman in Traditional Dress" loading="lazy">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FFC100;">Hazara Embroidery</h5>
+        <p>
+          The Hazara people are known for very detailed embroidery. Their dresses are colorful and full of tiny designs made by hand. It takes a lot of time and love to make.
+        </p>
+      </div>
+    </div>
+
+    <div id="perahan" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://civilisable.com/wp-content/uploads/2024/11/Perahan-Tunban2.11.2024.jpg" class="glightbox">
+          <img src="https://civilisable.com/wp-content/uploads/2024/11/Perahan-Tunban2.11.2024.jpg" class="img-fluid rounded shadow-sm" alt="Perahan Tunban" loading="lazy">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Perahan Tunban</h5>
+        <p>
+          Many Afghan men wear the <strong>Perahan Tunban</strong>, a loose shirt and pants. It’s simple, comfortable, and perfect for everyday life or special events.
+        </p>
+      </div>
+    </div>
+
+    <div id="jewelry" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://i.pinimg.com/originals/f3/c7/48/f3c74842e049a6db2ee89a4034e18394.jpg" class="glightbox">
+          <img src="https://i.pinimg.com/originals/f3/c7/48/f3c74842e049a6db2ee89a4034e18394.jpg" class="img-fluid rounded shadow-sm" alt="Afghan Jewelry and Colorful Outfit" loading="lazy">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #C40C0C;">Jewelry & Festival Wear</h5>
+        <p>
+          On holidays like <strong>Nowruz</strong> and <strong>Eid</strong>, Afghan women wear heavy jewelry and bright dresses. These outfits show joy, tradition, and family pride.
+        </p>
+      </div>
+    </div>
+
+    <div id="video" class="video-container my-5">
+      <h5 class="mb-3" style="color: #FFC100;">Explore Afghan Fashion:</h5>
+      <div class="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/DwF5Ns2lh9c"
+          title="Afghan Traditional Fashion"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div id="comments" class="mt-5">
+      <h5 style="color: #FF6500;">Comments</h5>
+
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

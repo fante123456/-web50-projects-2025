@@ -1,0 +1,138 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5" data-bs-spy="scroll" data-bs-target="#projects-nav" data-bs-offset="100" tabindex="0">
+  <div class="container">
+
+    <nav id="projects-nav" class="sticky-nav mb-4">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="#project0">Project 0</a></li>
+        <li class="nav-item"><a class="nav-link" href="#project1">Project 1</a></li>
+        <li class="nav-item"><a class="nav-link" href="#project2">Project 2</a></li>
+        <li class="nav-item"><a class="nav-link" href="#project3">Project 3</a></li>
+        <li class="nav-item"><a class="nav-link" href="#project4">Project 4</a></li>
+        <li class="nav-item"><a class="nav-link" href="#final">Final Project</a></li>
+        <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+      </ul>
+    </nav>
+
+    <h1 class="mb-5" style="color: #C40C0C;">CS50W Journey – Afghan Explorer Projects</h1>
+
+    <div id="project0" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://cdn.edflex.com/media/uploads/mooc/logo/146b6a98bf8edc83df27e446bcabb5fb50b5f704.png" class="glightbox">
+          <img src="https://cdn.edflex.com/media/uploads/mooc/logo/146b6a98bf8edc83df27e446bcabb5fb50b5f704.png" class="img-fluid rounded shadow-sm" alt="Project 0">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Project 0: Static Website</h5>
+        <p><strong>Topics:</strong> HTML, CSS</p>
+        <p>This was my first time building a real website using only HTML and CSS. I made a basic homepage. It was simple but gave me confidence to keep going.</p>
+      </div>
+    </div>
+
+    <div id="project1" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://i.ytimg.com/vi/LCqN0im_fPU/sddefault.jpg" class="glightbox">
+          <img src="https://i.ytimg.com/vi/LCqN0im_fPU/sddefault.jpg" class="img-fluid rounded shadow-sm" alt="Project 1">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Project 1: Django Authentication</h5>
+        <p><strong>Topics:</strong> Git, Django, Python</p>
+        <p>I learned how to use Django to create a real user system. It was very hard at first, but I managed to add login, logout, and register pages.</p>
+      </div>
+    </div>
+
+    <div id="project2" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://i.ytimg.com/vi/nFcMMuJsLd8/hq720.jpg" class="glightbox">
+          <img src="https://i.ytimg.com/vi/nFcMMuJsLd8/hq720.jpg" class="img-fluid rounded shadow-sm" alt="Project 2">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FFC100;">Project 2: Data Models</h5>
+        <p><strong>Topics:</strong> Models, SQL, Migrations</p>
+        <p>This project helped me understand how websites save data. I used Django models to create Articles and Comments and linked them to users.</p>
+      </div>
+    </div>
+
+    <div id="project3" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://i.ytimg.com/vi/pVKxhRE4Cic/maxresdefault.jpg" class="glightbox">
+          <img src="https://i.ytimg.com/vi/pVKxhRE4Cic/maxresdefault.jpg" class="img-fluid rounded shadow-sm" alt="Project 3">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #C40C0C;">Project 3: Interactive Mail App</h5>
+        <p><strong>Topics:</strong> JavaScript, DOM, AJAX</p>
+        <p>I made a mailbox app. It was not easy to add reply and archive buttons using JavaScript, but I finally made it work and it felt amazing.</p>
+      </div>
+    </div>
+
+    <div id="project4" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://i.ytimg.com/vi/l4iBkhwXUKI/maxresdefault.jpg" class="glightbox">
+          <img src="https://i.ytimg.com/vi/l4iBkhwXUKI/maxresdefault.jpg" class="img-fluid rounded shadow-sm" alt="Project 4">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Project 4: Social Network</h5>
+        <p><strong>Topics:</strong> Pagination, CSRF, Follow System</p>
+        <p>This project was like building my own social media! I added following/unfollowing, dynamic posts, and pagination. It took time, but it was fun.</p>
+      </div>
+    </div>
+
+    <div id="final" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://i.ytimg.com/vi/UlRzfZUTHnY/maxresdefault.jpg" class="glightbox">
+          <img src="https://i.ytimg.com/vi/UlRzfZUTHnY/maxresdefault.jpg" class="img-fluid rounded shadow-sm" alt="Final Capstone">
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Final Project: Afghan Explorer</h5>
+        <p><strong>Topics:</strong> Everything learned</p>
+        <p>This was my biggest project. I created a full website about Afghanistan with videos, scroll navigation, dark mode, and comments. I worked on it for many hours and felt proud to finish.</p>
+      </div>
+    </div>
+
+    <div class="video-container my-5">
+      <h5 class="mb-3" style="color: #FFC100;">CS50W Course Introduction:</h5>
+      <div class="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/Nn7EX3zkGUo"
+          title="CS50 Web Intro"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div id="comments" class="mt-5">
+      <h5 style="color: #FF6500;">Comments</h5>
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3 bg-light text-dark">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+  <div class="mb-4">
+    <h2>{{ article.title }}</h2>
+    <small class="text-muted">
+      Published on {{ article.published_at|date:"F j, Y" }} by {{ article.author_name }}
+    </small>
+  </div>
+
+  {% if article.content_type == "text" %}
+    <div>{{ article.content|safe }}</div>
+
+  {% elif article.content_type == "gallery" and article.gallery_data %}
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        {% for img in article.gallery_data %}
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="{{ forloop.counter0 }}"
+            {% if forloop.first %}class="active" aria-current="true"{% endif %}
+            aria-label="Slide {{ forloop.counter }}"
+          ></button>
+        {% endfor %}
+      </div>
+      <div class="carousel-inner">
+        {% for img in article.gallery_data %}
+        <div class="carousel-item{% if forloop.first %} active{% endif %}">
+          <img
+            src="{% static 'explorer/images/'|add:img %}"
+            class="d-block w-100"
+            alt="{{ article.title }} Image {{ forloop.counter }}"
+          />
+        </div>
+        {% endfor %}
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+  {% elif article.content_type == "video" and article.video_url %}
+    <div class="ratio ratio-16x9 mb-4">
+      <iframe
+        src="{{ article.video_url }}"
+        title="{{ article.title }}"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+  {% endif %}
+{% endblock %}

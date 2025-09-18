@@ -1,0 +1,96 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5">
+  <div class="container">
+
+    <ul class="nav nav-pills mb-4 sticky-nav" id="culture-nav">
+      <li class="nav-item"><a class="nav-link" href="#history">History</a></li>
+      <li class="nav-item"><a class="nav-link" href="#arts">Arts & Crafts</a></li>
+      <li class="nav-item"><a class="nav-link" href="#hospitality">Hospitality</a></li>
+      <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+    </ul>
+
+    <h1 class="mb-5" style="color: #C40C0C;">Culture of Afghanistan</h1>
+
+    <div id="history" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://architexturez.net/data/styles/large/public/media/bn-pj175-icons0-m-20160811165903.jpg?itok=9XvG5gty" class="glightbox">
+          <img src="https://architexturez.net/data/styles/large/public/media/bn-pj175-icons0-m-20160811165903.jpg?itok=9XvG5gty" class="img-fluid rounded shadow-sm" alt="Herat Mosque" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">A Legacy of Dynasties & Poets</h5>
+        <p>Afghanistan’s cultural tapestry stretches back over a millennium, shaped by the rise of the first Muslim dynasties (the Ghaznavids and Ghurids).</p>
+        <p>Poets like <strong>Rumi</strong> (from Balkh) penned verses celebrating love, mysticism, and human resilience—words that echo worldwide today.</p>
+      </div>
+    </div>
+
+    <div id="arts" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://i.pinimg.com/736x/b0/93/f1/b093f12e6f8725e57a27535d8bd63e6e.jpg" class="glightbox">
+          <img src="https://i.pinimg.com/736x/b0/93/f1/b093f12e6f8725e57a27535d8bd63e6e.jpg" class="img-fluid rounded shadow-sm" alt="Afghan Carpets" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Art, Embroidery & Expression</h5>
+        <p>Traditional crafts—handwoven carpets, lacquerware, and filigree jewelry—are passed down generations. Each motif tells a story of ancestral pride.</p>
+        <p>Festivals such as <strong>Nowruz</strong> bring families together for music, dancing, and platters of sweet treats.</p>
+      </div>
+    </div>
+
+    <div id="hospitality" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://www.shutterstock.com/image-photo/peshawar-pakistan-aug-16-model-600nw-442296490.jpg" class="glightbox">
+          <img src="https://www.shutterstock.com/image-photo/peshawar-pakistan-aug-16-model-600nw-442296490.jpg" class="img-fluid rounded shadow-sm" alt="Afghan Hospitality" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FFC100;">Hospitality & Cultural Resilience</h5>
+        <p>Hospitality is a way of life. Guests are welcomed with saffron-infused tea and Kabuli pulao. Despite decades of conflict, Afghan identity remains resilient.</p>
+        <p>From Bamiyan to Kandahar, music, dance, and storytelling shape daily life.</p>
+      </div>
+    </div>
+
+    <div class="video-container my-5">
+      <h5 class="mb-3" style="color: #C40C0C;">Watch: Afghan Cultural Documentary</h5>
+      <div class="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/VMUx7s6mgH8"
+          title="Afghan Culture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="mt-5" id="comments">
+      <h5 style="color: #FF6500;">Comments</h5>
+
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5" data-bs-spy="scroll" data-bs-target="#language-nav" data-bs-offset="100" tabindex="0">
+  <div class="container" id="language-nav-container">
+
+    <nav id="language-nav" class="sticky-nav mb-4">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="#official">Official Languages</a></li>
+        <li class="nav-item"><a class="nav-link" href="#regional">Regional Tongues</a></li>
+        <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+      </ul>
+    </nav>
+
+    <h1 class="mb-5" style="color: #C40C0C;">Languages of Afghanistan</h1>
+
+    <div id="official" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://theworldofinfo.com/images/imgafghanistan/A63FC722-3048-D52F-56801942C163B9D9.jpg" class="glightbox">
+          <img src="https://theworldofinfo.com/images/imgafghanistan/A63FC722-3048-D52F-56801942C163B9D9.jpg" class="img-fluid rounded shadow-sm mb-3" alt="Afghan Script" loading="lazy" />
+        </a>
+        <a href="https://www.newarab.com/sites/default/files/media/images/6C45F168-4C8D-4AAE-AD7F-C7C14BDA6308.jpg" class="glightbox">
+          <img src="https://www.newarab.com/sites/default/files/media/images/6C45F168-4C8D-4AAE-AD7F-C7C14BDA6308.jpg" class="img-fluid rounded shadow-sm" alt="Language Map" loading="lazy" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Official Languages</h5>
+        <p>
+          Afghanistan’s language mix is very rich. Dari (Persian) and Pashto are the two official languages. People use them for school, news, and government.
+        </p>
+        <p>
+          But it doesn’t stop there — more than 30 languages are spoken! In the north, there’s Uzbek and Turkmen. In the south, Balochi. And in the east, people speak Pashayi and more.
+        </p>
+      </div>
+    </div>
+
+    <div id="regional" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://ipsocontainer.org/wp-content/uploads/2021/05/01-3-1.jpg" class="glightbox">
+          <img src="https://ipsocontainer.org/wp-content/uploads/2021/05/01-3-1.jpg" class="img-fluid rounded shadow-sm mb-3" alt="Children Learning Language" loading="lazy" />
+        </a>
+        <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Map_of_Languages_%28in_Districts%29_in_Afghanistan.jpg/1017px-Map_of_Languages_%28in_Districts%29_in_Afghanistan.jpg" class="glightbox">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Map_of_Languages_%28in_Districts%29_in_Afghanistan.jpg/1017px-Map_of_Languages_%28in_Districts%29_in_Afghanistan.jpg" class="img-fluid rounded shadow-sm" alt="Language Distribution Map" loading="lazy" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Regional Tongues</h5>
+        <p>
+          Many folk songs and stories are passed down in local languages. Pashto songs talk about daily life. Luri poems celebrate community and nature.
+        </p>
+        <p>
+          These days, young Afghans use apps and websites to share proverbs and stories in their mother tongues. That helps keep these beautiful languages alive.
+        </p>
+      </div>
+    </div>
+
+    <div id="video" class="video-container my-5">
+      <h5 class="mb-3" style="color: #FFC100;">Listen to the Sounds of Afghanistan:</h5>
+      <div class="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/dOP7JF57Z94"
+          title="Afghan Language Overview"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div id="comments" class="mt-5">
+      <h5 style="color: #FF6500;">Comments</h5>
+
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

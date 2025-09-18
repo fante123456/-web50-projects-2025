@@ -1,0 +1,98 @@
+{% extends "explorer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="content-section py-5" data-bs-spy="scroll" data-bs-target="#people-nav" data-bs-offset="100" tabindex="0">
+  <div class="container" id="people-nav-container">
+    
+    <nav id="people-nav" class="sticky-nav mb-4">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="#ethnic">Ethnic Groups</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resilience">Resilience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#video">Documentary</a></li>
+        <li class="nav-item"><a class="nav-link" href="#comments">Comments</a></li>
+      </ul>
+    </nav>
+
+    <h1 class="mb-5" style="color: #C40C0C;">People of Afghanistan</h1>
+
+    <div id="ethnic" class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <a href="https://i0.wp.com/militarycaveats.com/wp-content/uploads/2019/08/A-Kaleidoscope-of-Diverse-Afghan-Peoples-v3.jpg?resize=821%2C616" class="glightbox">
+          <img src="https://i0.wp.com/militarycaveats.com/wp-content/uploads/2019/08/A-Kaleidoscope-of-Diverse-Afghan-Peoples-v3.jpg?resize=821%2C616" class="img-fluid rounded shadow-sm mb-3" alt="Diverse Afghan Ethnic Groups" loading="lazy" />
+        </a>
+        <a href="https://www.arlaw.com.au/wp-content/uploads/2021/08/Steve-McCurry-Afghan-Girl-photo-700x658-1-700x620.jpg" class="glightbox">
+          <img src="https://www.arlaw.com.au/wp-content/uploads/2021/08/Steve-McCurry-Afghan-Girl-photo-700x658-1-700x620.jpg" class="img-fluid rounded shadow-sm" alt="Iconic Afghan Girl Portrait" loading="lazy" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF6500;">Ethnic Groups</h5>
+        <p>
+          Afghan society is a mosaic of ethnic groups—Pashtun, Tajik, Hazara, Uzbek, Turkmen, and many more—each contributing unique customs, languages, and traditions.
+        </p>
+        <p>
+          In Bamiyan, Hazara women weave intricate carpets and cultivate high-altitude barley, showcasing centuries-old craftsmanship rooted in the mountains.
+        </p>
+      </div>
+    </div>
+
+    <div id="resilience" class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <a href="https://civil-protection-humanitarian-aid.ec.europa.eu/sites/default/files/styles/embed_large/public/2023-08/2%20years%20after%20the%20Taliban%20takeover%2001.jpg?itok=zBIbMZJ3" class="glightbox">
+          <img src="https://civil-protection-humanitarian-aid.ec.europa.eu/sites/default/files/styles/embed_large/public/2023-08/2%20years%20after%20the%20Taliban%20takeover%2001.jpg?itok=zBIbMZJ3" class="img-fluid rounded shadow-sm mb-3" alt="Afghan Community Gathering" loading="lazy" />
+        </a>
+        <a href="https://www.arabnews.com/sites/default/files/styles/n_670_395/public/2020/05/22/2115676-2073603813.jpg?itok=EkgPv5dz" class="glightbox">
+          <img src="https://www.arabnews.com/sites/default/files/styles/n_670_395/public/2020/05/22/2115676-2073603813.jpg?itok=EkgPv5dz" class="img-fluid rounded shadow-sm" alt="Afghan Family" loading="lazy" />
+        </a>
+      </div>
+      <div class="col-md-6">
+        <h5 style="color: #FF8A08;">Resilience & Spirit</h5>
+        <p>
+          Despite hardship, Afghans remain warm, resilient, and proud. From the nomadic Kyrgyz families of the Wakhan Corridor to the shopkeepers of Herat’s ancient markets, perseverance is a shared legacy.
+        </p>
+        <p>
+          Hospitality, storytelling, and deep-rooted family values provide strength and hope amid challenges.
+        </p>
+      </div>
+    </div>
+
+    <div id="video" class="video-container my-5">
+      <h5 class="mb-3" style="color: #FFC100;">Meet the Faces of Afghanistan:</h5>
+      <div class="ratio ratio-16x9">
+        <iframe
+          src="https://www.youtube.com/embed/L5O5HwZl9-c"
+          title="Afghan People Documentary"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div id="comments" class="mt-5">
+      <h5 style="color: #FF6500;">Comments</h5>
+
+      {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to post a comment.</p>
+      {% endif %}
+
+      {% for comment in comments %}
+        <div class="border rounded p-3 mb-3">
+          <p class="mb-1">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted">{{ comment.timestamp|date:"M d, Y H:i" }}</small>
+          </p>
+          <p>{{ comment.content }}</p>
+        </div>
+      {% empty %}
+        <p>No comments yet. Be the first to share your thoughts!</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}
